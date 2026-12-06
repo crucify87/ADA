@@ -6,6 +6,10 @@ function imageSources(url: string, imageUrl?: string, discovered: string[] = [])
   if (imageUrl) {
     try { const image = new URL(imageUrl); if (['https:', 'http:'].includes(image.protocol)) sources.push(image.href); } catch {}
   }
+  try {
+    const app = new URL(url);
+    if (app.hostname === 'min-corp-eip.crucify87.workers.dev') sources.push('/m-corp-eip.png');
+  } catch {}
   sources.push(...discovered);
   try {
     const app = new URL(url);
